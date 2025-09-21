@@ -25,8 +25,8 @@ if [[ $# -ne 1 ]]; then
 fi
 URL=$1
 
-URL_GIT_REGEX='^git@(www\.)?([^:]+):([^/]+)/([^.]+)(\.git)?$'
-URL_HTTP_REGEX='^https?://(www\.)?([^/]+)/([^/]+)/([^.]+)(\.git)?/?$'
+URL_GIT_REGEX='^git@(www\.)?([^:]+):([^/]+)/([^/]+)(\.git)?$'
+URL_HTTP_REGEX='^https?://(www\.)?([^/]+)/([^/]+)/([^/]+)(\.git)?/?$'
 
 if [[ "$URL" =~ $URL_GIT_REGEX ]]; then
   HOST=${BASH_REMATCH[2]}
@@ -40,6 +40,9 @@ else
   echo "ERROR: Incorrect URL format: $URL"
   exit 1
 fi
+
+# Remove .git suffix if present
+REPO=${REPO%.git}
 
 if [[ ! -d "$GIT_ROOT/$HOST" ]]; then
   echo "HOST directory does not exist"
