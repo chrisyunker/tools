@@ -25,14 +25,18 @@ if [[ $# -ne 1 ]]; then
 fi
 URL=$1
 
-URL_GIT_REGEX='^git@(www\.)?([^:]+):([^/]+)/([^.]+)(\.git)?$'
-URL_HTTP_REGEX='^https?://(www\.)?([^/]+)/([^/]+)/([^.]+)(\.git)?/?$'
+URL_GIT_REGEX='^[^@/]+@(www\.)?([^:]+):([^/]+)/([^/]+)$'
+URL_HTTP_REGEX='^https?://(www\.)?([^/]+)/([^/]+)/([^/]+)$'
 
-if [[ "$URL" =~ $URL_GIT_REGEX ]]; then
+# Strip trailing slash and .git suffix before matching
+URL_PATH=${URL%/}
+URL_PATH=${URL_PATH%.git}
+
+if [[ "$URL_PATH" =~ $URL_GIT_REGEX ]]; then
   HOST=${BASH_REMATCH[2]}
   OWNER=${BASH_REMATCH[3]}
   REPO=${BASH_REMATCH[4]}
-elif [[ "$URL" =~ $URL_HTTP_REGEX ]]; then
+elif [[ "$URL_PATH" =~ $URL_HTTP_REGEX ]]; then
   HOST=${BASH_REMATCH[2]}
   OWNER=${BASH_REMATCH[3]}
   REPO=${BASH_REMATCH[4]}
